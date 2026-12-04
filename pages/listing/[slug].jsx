@@ -16,6 +16,8 @@ import { FaBed } from "react-icons/fa";
 import client from "../../apolloClient";
 import { gql } from "@apollo/client";
 import ImageViewerCarousel from "../../components/ImageViewerCarousel";
+import NearbyConveniences from "../../components/common/NearbyConveniences";
+import nearbyConveniencesData from "../../components/data/nearbyConveniences";
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
@@ -562,6 +564,14 @@ const faqSchema =
                 </div>
               </div>
             )}
+
+            {(listing?.nearbyConveniences || nearbyConveniencesData[slug]) && (
+  <div className="mt-12">
+    <NearbyConveniences
+      data={listing?.nearbyConveniences || nearbyConveniencesData[slug]}
+    />
+  </div>
+)}
 
             <div className="mt-12 mb-12">
               <Faqs faqs={listing?.faqs} />
