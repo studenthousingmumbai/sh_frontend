@@ -33,7 +33,7 @@ const nearbyConveniences = {
       {
         icon: "metro",
         title: "Metro Connectivity",
-        places: [{ name: "Cuffe Parade Metro Station", time: "4 mins walk" }],
+        places: [{ name: "Cuffe Parade Metro Station", time: "2 mins walk" }],
       },
       {
         icon: "parks",
