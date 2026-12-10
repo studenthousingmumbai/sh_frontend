@@ -621,7 +621,7 @@ export async function getServerSideProps(context) {
       zip
     }
     amenities
-    images {
+    images(first: 50) {
       url
       id
       altText
