@@ -35,6 +35,137 @@ const withVideos = (images, vids) => {
 const vid = (path) => encodeURI(path);
 
 const events = [
+
+ 
+
+{
+  month: "NOV",          
+  year: "2026",          
+  title: "Diwali Party",
+  tagline:
+    "A festival of lights on the rooftop with diyas, rangoli, music, dance and sweets, celebrating Diwali together as one big Student Housing family.",
+  images: imgs("diwali-party", 12, "Diwali Party"),  // 👈 12 = number of photos you have
+},
+
+   {
+    month: "OCT",          
+    year: "2026",
+    title: "Student Housing Premier League – Season 2",
+    tagline:
+      "The cricket frenzy returns: teams, rivalries and non-stop action as residents battle it out for the SHPL trophy.",
+    images: imgs("shpl-season-2", 12, "SHPL Season 2"),  // 👈 14 = how many photos you have
+  },
+
+  {
+  month: "AUG",
+  year: "2026",
+  title: "Break the Ice",
+  tagline:
+    "New faces, fun games and instant friendships as Student Housing residents meet, mingle and break the ice together.",
+  images: withVideos(imgs("break-the-ice", 4, "Break the Ice"), [
+    {
+      at: 4,
+      src: vid("/events/break-the-ice/5.webm"),
+      orientation: "vertical",
+      alt: "Break the Ice video 1",
+    },
+    {
+      at: 5,
+      src: vid("/events/break-the-ice/6.webm"),
+      orientation: "horizontal",
+      alt: "Break the Ice video 2",
+    },
+    {
+      at: 6,
+      src: vid("/events/break-the-ice/7.webm"),
+      orientation: "horizontal",
+      alt: "Break the Ice video 3",
+    },
+    {
+      at: 7,
+      src: vid("/events/break-the-ice/8.webm"),
+      orientation: "vertical",
+      alt: "Break the Ice video 4",
+    },
+  ]),
+},
+  {
+  month: "AUG",
+  year: "2026",
+  title: "The Red Affair",
+  tagline:
+    "A night in red on 16 August: dress code, music, dance floor and a crowd of Student Housing residents all dressed to impress.",
+  images: imgs("red-affair", 13, "Red Affair"),  // 👈 12 = number of photos you have
+},
+
+{
+  month: "JUL",
+  year: "2026",
+  title: "PG Party",
+  tagline:
+    "A night of music, dancing and great food as Student Housing residents party together and make memories that last.",
+  images: withVideos(imgs("pg-party", 4, "PG Party"), [
+    {
+      at: 4,
+      src: vid("/events/pg-party/5.webm"),
+      orientation: "vertical",
+      alt: "PG Party video 1",
+    },
+    {
+      at: 5,
+      src: vid("/events/pg-party/6.webm"),
+      orientation: "vertical",
+      alt: "PG Party video 2",
+    },
+    {
+      at: 6,
+      src: vid("/events/pg-party/7.webm"),
+      orientation: "vertical",
+      alt: "PG Party video 3",
+    },
+    {
+      at: 7,
+      src: vid("/events/pg-party/8.webm"),
+      orientation: "vertical",
+      alt: "PG Party video 4",
+    },
+  ]),
+},
+
+{
+  month: "JUL",
+  year: "2026",
+  title: "Starbucks Meetup",
+  tagline:
+    "24 July: coffee, conversations and good vibes as Student Housing residents catch up over their favourite Starbucks drinks.",
+  images: withVideos(imgs("starbucks", 4, "Starbucks Meetup"), [
+    {
+      at: 4,
+      src: vid("/events/starbucks/5.webm"),
+      orientation: "vertical",
+      alt: "Starbucks Meetup video 1",
+    },
+    {
+      at: 5,
+      src: vid("/events/starbucks/6.webm"),
+      orientation: "vertical",
+      alt: "Starbucks Meetup video 2",
+    },
+    {
+      at: 6,
+      src: vid("/events/starbucks/7.webm"),
+      orientation: "vertical",
+      alt: "Starbucks Meetup video 3",
+    },
+    {
+      at: 7,
+      src: vid("/events/starbucks/8.webm"),
+      orientation: "vertical",
+      alt: "Starbucks Meetup video 4",
+    },
+  ]),
+},
+
   {
     month: "DEC",
     year: "2025",
@@ -387,11 +518,78 @@ function Lightbox({ state, setState }) {
   );
 }
 
+/* --------------------------- FILTER MENU ----------------------------- */
+
+const eventKey = (e) => `${e.month}-${e.year}`;
+
+// unique month/year entries, in the same order as the events array
+const filterOptions = [
+  { key: "all", label: "All Events" },
+  ...events
+    .filter((e, i, arr) => arr.findIndex((x) => eventKey(x) === eventKey(e)) === i)
+    .map((e) => ({
+      key: eventKey(e),
+      label: `${e.month.charAt(0)}${e.month.slice(1).toLowerCase()} ${e.year}`, // "Dec 2025"
+    })),
+];
+
+function FilterMenu({ active, setActive }) {
+  const btn = (opt, extra = "") =>
+    `${extra} text-sm font-semibold transition whitespace-nowrap ${
+      active === opt.key
+        ? "bg-[#FFCC29] text-black shadow"
+        : "bg-white text-gray-700 hover:bg-gray-100 border border-gray-200"
+    }`;
+
+  return (
+    <>
+      {/* Desktop: vertical menu on the right */}
+      <aside className="hidden lg:block w-44 shrink-0 sticky top-28 self-start">
+        <p className="text-[11px] font-bold tracking-[0.2em] text-gray-400 uppercase mb-3">
+          Filter
+        </p>
+        <nav className="flex flex-col gap-2">
+          {filterOptions.map((opt) => (
+            <button
+              key={opt.key}
+              type="button"
+              onClick={() => setActive(opt.key)}
+              className={btn(opt, "text-left px-4 py-2.5 rounded-xl")}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </nav>
+      </aside>
+
+      {/* Mobile / tablet: horizontal scrollable chips above the events */}
+      <div className="lg:hidden -mx-4 px-4 mb-6 overflow-x-auto">
+        <div className="flex gap-2 w-max">
+          {filterOptions.map((opt) => (
+            <button
+              key={opt.key}
+              type="button"
+              onClick={() => setActive(opt.key)}
+              className={btn(opt, "px-4 py-2 rounded-full")}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
 /* ------------------------------- PAGE -------------------------------- */
 
 export default function LifeAtStudentHousing() {
   const [bookingOpen, setBookingOpen] = useState(false);
-  const [lightbox, setLightbox] = useState(null);
+const [lightbox, setLightbox] = useState(null);
+const [activeFilter, setActiveFilter] = useState("all");   // 👈 new
+
+const visibleEvents =
+  activeFilter === "all" ? events : events.filter((e) => eventKey(e) === activeFilter);
 
   return (
     <>
@@ -428,48 +626,28 @@ export default function LifeAtStudentHousing() {
           </div>
         </div>
 
-        <div className="bg-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-0 pb-20 space-y-10 lg:space-y-16 relative mt-5">
-            {/* EVENTS – all use the Mosaic layout */}
-            {events.map((event) => (
-              <Reveal key={`${event.month}-${event.year}-${event.title}`}>
-                <Mosaic
-                  event={event}
-                  open={(index) => setLightbox({ images: event.images, index })}
-                />
-              </Reveal>
-            ))}
+       <div className="bg-white">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-0 pb-20 relative mt-5">
+    {/* mobile chips render here; desktop menu is the <aside> below */}
+    <div className="lg:flex lg:flex-row-reverse lg:gap-8 lg:items-start">
+      <FilterMenu active={activeFilter} setActive={setActiveFilter} />
 
-            {/* CTA */}
-            {/* <div
-              className="bg-[#f8f8f8] py-16 rounded-2xl relative z-10"
-              style={{ fontFamily: "'Montserrat', sans-serif" }}
-            >
-              <div className="max-w-4xl mx-auto text-center px-4">
-                <h2 className="text-3xl font-bold text-black">
-                  Be Part of the Next <span className="text-[#FFCC29]">Big Event</span>
-                </h2>
-                <p className="text-black mt-4 text-lg leading-relaxed">
-                  Come see the community in person. Explore our hostels or book a visit and find
-                  your place at Student Housing.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
-                  <Link href="/listings" legacyBehavior>
-                    <a className="bg-[#FFCC29] text-black font-semibold px-8 py-3 rounded-full hover:opacity-90 transition">
-                      Explore Hostels
-                    </a>
-                  </Link>
-                  <button
-                    onClick={() => setBookingOpen(true)}
-                    className="border-2 border-[#FFCC29] text-black font-semibold px-8 py-3 rounded-full hover:bg-[#FFCC29] transition"
-                  >
-                    Book a Visit
-                  </button>
-                </div>
-              </div>
-            </div> */}
-          </div>
-        </div>
+      {/* EVENTS – all use the Mosaic layout */}
+      <div className="flex-1 min-w-0 space-y-10 lg:space-y-16">
+        {visibleEvents.map((event) => (
+          <Reveal key={`${event.month}-${event.year}-${event.title}`}>
+            <Mosaic
+              event={event}
+              open={(index) => setLightbox({ images: event.images, index })}
+            />
+          </Reveal>
+        ))}
+      </div>
+    </div>
+
+    {/* keep your commented-out CTA block here if you want it */}
+  </div>
+</div>
       </Layout>
 
       <Lightbox state={lightbox} setState={setLightbox} />
