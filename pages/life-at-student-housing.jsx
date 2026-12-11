@@ -99,7 +99,7 @@ const events = [
 },
 
 {
-  month: "JUL",
+  month: "JULY",
   year: "2026",
   title: "PG Party",
   tagline:
@@ -133,7 +133,7 @@ const events = [
 },
 
 {
-  month: "JUL",
+  month: "JULY",
   year: "2026",
   title: "Starbucks Meetup",
   tagline:
@@ -544,7 +544,7 @@ function FilterMenu({ active, setActive }) {
   return (
     <>
       {/* Desktop: vertical menu on the right */}
-      <aside className="hidden lg:block w-44 shrink-0 sticky top-28 self-start">
+     <aside className="hidden lg:block w-44 shrink-0 sticky top-[198px] self-start">
         <p className="text-[11px] font-bold tracking-[0.2em] text-gray-400 uppercase mb-3">
           Filter
         </p>
