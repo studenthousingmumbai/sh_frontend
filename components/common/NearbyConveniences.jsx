@@ -29,7 +29,7 @@ export default function NearbyConveniences({ data }) {
         </h2>
         <div className="border-[5px] w-[60px] border-b border-brandColor"></div>
         {data.intro && (
-          <p className="mt-4 text-lg text-gray-600 max-w-3xl">{data.intro}</p>
+          <p className="mt-4 text-lg text-gray-600 ">{data.intro}</p>
         )}
       </div>
 
