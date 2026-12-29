@@ -9,11 +9,25 @@ const nextConfig = {
     return [
 
 
-{
-  source: "/index",
-  destination: "/",
-  statusCode: 301,
-},
+  // Redirect Vercel domain to official domain
+    {
+      source: "/:path*",
+      has: [
+        {
+          type: "host",
+          value: "sh-frontend-dun.vercel.app",
+        },
+      ],
+      destination: "https://www.studenthousing.co.in/:path*",
+      statusCode: 301,
+    },
+
+    // Redirect /index to homepage
+    {
+      source: "/index",
+      destination: "/",
+      statusCode: 301,
+    },
 
 
       {
