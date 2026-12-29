@@ -7,6 +7,15 @@ const nextConfig = {
   // },
   redirects: async () => {
     return [
+
+
+{
+  source: "/index",
+  destination: "/",
+  statusCode: 301,
+},
+
+
       {
         source: "/listing/64636de88be80c2cd2f46eef",
         destination: "/listing/ganga-niwas-by-student-housing",
