@@ -65,25 +65,27 @@ export default function EnquireNowFormNew() {
 
       console.log("EMAIL RESPONSE:", emailResponse);
 
-      const crmResponse = await fetch("/api/sangam-crm", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name: fullName,
-          email: values.email,
-          phone: values.phone,
-          message: values.message,
-        }),
-      });
+      // --------------------------------------------------
 
-      const crmData = await crmResponse.json();
-      console.log("CRM RESPONSE:", crmData);
+// const crmResponse = await fetch("/api/sangam-crm", {
+//   method: "POST",
+//   headers: {
+//     "Content-Type": "application/json",
+//   },
+//   body: JSON.stringify({
+//     name: fullName,
+//     email: values.email,
+//     phone: values.phone,
+//     message: values.message,
+//   }),
+// });
 
-      if (!crmResponse.ok || !crmData.success) {
-        throw new Error(crmData.message || "CRM failed");
-      }
+// const crmData = await crmResponse.json();
+// console.log("CRM RESPONSE:", crmData);
+
+// if (!crmResponse.ok || !crmData.success) {
+//   throw new Error(crmData.message || "CRM failed");
+// }
 
       setValues(initialValues);
       router.push("/thank-you");
